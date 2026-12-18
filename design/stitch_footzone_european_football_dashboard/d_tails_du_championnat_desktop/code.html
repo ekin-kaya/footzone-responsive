@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FootZone — Détails du championnat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-green': '#00E676',
+        'border-subtle': '#2A3040',
+        'win': '#00E676',
+        'draw': '#8B90A4',
+        'loss': '#FF5449',
+        'dark-primary': '#75FF9E',
+        'dark-on-primary': '#003918',
+        'dark-primary-container': '#00E676',
+        'dark-on-primary-container': '#003918',
+        'dark-secondary': '#88D899',
+        'dark-on-secondary': '#003918',
+        'dark-secondary-container': '#02602D',
+        'dark-on-secondary-container': '#87D899',
+        'dark-tertiary': '#FFDEC4',
+        'dark-on-tertiary': '#4B2800',
+        'dark-tertiary-container': '#FFBA79',
+        'dark-on-tertiary-container': '#4B2800',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1322',
+        'dark-on-background': '#DDE2F8',
+        'dark-surface': '#0D1322',
+        'dark-surface-dim': '#0D1322',
+        'dark-surface-bright': '#33394A',
+        'dark-surface-container-lowest': '#080E1D',
+        'dark-surface-container-low': '#151B2B',
+        'dark-surface-container': '#191F2F',
+        'dark-surface-container-high': '#242A3A',
+        'dark-surface-container-highest': '#2F3445',
+        'dark-on-surface': '#DDE2F8',
+        'dark-surface-variant': '#3B4A3D',
+        'dark-on-surface-variant': '#BACBB9',
+        'dark-outline': '#859585',
+        'dark-outline-variant': '#3B4A3D',
+        'dark-inverse-surface': '#DDE2F8',
+        'dark-inverse-on-surface': '#2A3040',
+        'dark-inverse-primary': '#006D35',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-dark-surface text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Navigation (Desktop) -->
+    <aside class="hidden lg:flex w-64 shrink-0 bg-dark-surface-container-lowest border-r border-border-subtle flex-col justify-between p-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="#accueil" class="flex items-center gap-gutter-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#00E676"></rect>
+            <path d="M18 6L28 11V19C28 25.2 23.7 30.6 18 32C12.3 30.6 8 25.2 8 19V11L18 6Z" fill="#003918"></path>
+            <circle cx="18" cy="18.5" r="4.5" stroke="#00E676" stroke-width="2"></circle>
+            <path d="M18 14V23M13.5 18.5H22.5" stroke="#00E676" stroke-width="1.5"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-dark-on-surface tracking-tight" data-design-text-token="headline-md">FootZone</span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="flex flex-col gap-gutter-xs">
+          <a href="#accueil" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Accueil</span>
+          </a>
+          <a href="#championnats" aria-current="page" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+            <span data-design-text-token="label-lg">Championnats</span>
+          </a>
+          <a href="#clubs" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-lg">Clubs</span>
+          </a>
+          <a href="#matchs" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sports_soccer</span>
+            <span data-design-text-token="label-lg">Matchs</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-border-subtle flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Saison 2026-2027</span>
+        <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">5 championnats européens</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-xl">
+      <div class="max-w-6xl mx-auto flex flex-col gap-section">
+        <!-- League Header -->
+        <header class="bg-dark-surface-container border border-border-subtle rounded-lg p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-16 h-16 rounded-lg bg-dark-surface-container-high border border-border-subtle flex items-center justify-center shrink-0">
+              <svg width="40" height="40" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="12" fill="#091C3E" stroke="#CEFB03" stroke-width="2"></circle>
+                <text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="sans-serif">L1</text>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">France · Saison 2026-2027</span>
+              <h1 class="font-display text-display-lg text-dark-on-surface" data-design-text-token="display-lg">Ligue 1 McDonald&#39;s</h1>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-border-subtle font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Tous les championnats</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Multi-column Dashboard: Standings (left 2/3) + Recent Results (right 1/3) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Standings Table -->
+          <section aria-labelledby="standings-heading" class="lg:col-span-8 flex flex-col gap-gutter-md min-w-0">
+            <div class="flex items-center justify-between">
+              <h2 id="standings-heading" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+                Classement général
+              </h2>
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Journée 15</span>
+            </div>
+
+            <div class="w-full overflow-x-auto bg-dark-surface-container border border-border-subtle rounded-lg">
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border-subtle bg-dark-surface-container-low">
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm">#</span>
+                      </th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm">Club</span>
+                      </th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm text-center font-label text-label-sm text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm">MJ</span>
+                      </th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm text-center font-label text-label-sm text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm">G</span>
+                      </th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm text-center font-label text-label-sm text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm">N</span>
+                      </th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm text-center font-label text-label-sm text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm">P</span>
+                      </th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md text-right font-label text-label-sm text-dark-primary">
+                        <span data-design-text-token="label-sm">Pts</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border-subtle">
+                    <tr class="hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                      <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm tabular-nums text-dark-primary font-bold"><span data-design-text-token="mono-sm">1</span></td>
+                      <td class="py-gutter-sm px-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#004170" stroke="#DA291C" stroke-width="2"></circle></svg>
+                          <span class="font-body text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">Paris SG</span>
+                        </div>
+                      </td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">15</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">11</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">4</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">0</span></td>
+                      <td class="py-gutter-sm px-gutter-md text-right font-mono text-mono-md tabular-nums font-bold text-dark-on-surface"><span data-design-text-token="mono-md">37</span></td>
+                    </tr>
+                    <tr class="hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                      <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm tabular-nums text-dark-primary font-bold"><span data-design-text-token="mono-sm">2</span></td>
+                      <td class="py-gutter-sm px-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2F9EE4" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+                          <span class="font-body text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">Olympique de Marseille</span>
+                        </div>
+                      </td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">15</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">9</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">3</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">3</span></td>
+                      <td class="py-gutter-sm px-gutter-md text-right font-mono text-mono-md tabular-nums font-bold text-dark-on-surface"><span data-design-text-token="mono-md">30</span></td>
+                    </tr>
+                    <tr class="hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                      <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm tabular-nums text-dark-primary font-bold"><span data-design-text-token="mono-sm">3</span></td>
+                      <td class="py-gutter-sm px-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E51C23" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+                          <span class="font-body text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">AS Monaco</span>
+                        </div>
+                      </td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">15</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">9</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">3</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">3</span></td>
+                      <td class="py-gutter-sm px-gutter-md text-right font-mono text-mono-md tabular-nums font-bold text-dark-on-surface"><span data-design-text-token="mono-md">30</span></td>
+                    </tr>
+                    <tr class="hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                      <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm tabular-nums text-dark-secondary"><span data-design-text-token="mono-sm">4</span></td>
+                      <td class="py-gutter-sm px-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E01E26" stroke="#1E2852" stroke-width="2"></circle></svg>
+                          <span class="font-body text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">LOSC Lille</span>
+                        </div>
+                      </td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">15</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">7</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">6</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">2</span></td>
+                      <td class="py-gutter-sm px-gutter-md text-right font-mono text-mono-md tabular-nums font-bold text-dark-on-surface"><span data-design-text-token="mono-md">27</span></td>
+                    </tr>
+                    <tr class="hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                      <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">5</span></td>
+                      <td class="py-gutter-sm px-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#DA291C" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+                          <span class="font-body text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">Olympique Lyonnais</span>
+                        </div>
+                      </td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">15</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">7</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">4</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">4</span></td>
+                      <td class="py-gutter-sm px-gutter-md text-right font-mono text-mono-md tabular-nums font-bold text-dark-on-surface"><span data-design-text-token="mono-md">25</span></td>
+                    </tr>
+                    <tr class="hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                      <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">6</span></td>
+                      <td class="py-gutter-sm px-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#111111" stroke="#CC0000" stroke-width="2"></circle></svg>
+                          <span class="font-body text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">OGC Nice</span>
+                        </div>
+                      </td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">15</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">6</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">6</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">3</span></td>
+                      <td class="py-gutter-sm px-gutter-md text-right font-mono text-mono-md tabular-nums font-bold text-dark-on-surface"><span data-design-text-token="mono-md">24</span></td>
+                    </tr>
+                    <tr class="hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                      <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">7</span></td>
+                      <td class="py-gutter-sm px-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#EC1C24" stroke="#FFD700" stroke-width="2"></circle></svg>
+                          <span class="font-body text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">RC Lens</span>
+                        </div>
+                      </td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">15</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">6</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">6</span></td>
+                      <td class="py-gutter-sm px-gutter-sm text-center font-mono text-mono-sm tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">3</span></td>
+                      <td class="py-gutter-sm px-gutter-md text-right font-mono text-mono-md tabular-nums font-bold text-dark-on-surface"><span data-design-text-token="mono-md">24</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Recent Match Results in League -->
+          <section aria-labelledby="league-results-heading" class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <h2 id="league-results-heading" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+              Derniers résultats
+            </h2>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <article class="bg-dark-surface-container border border-border-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Dim. 15 déc.</span>
+                  <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Terminé</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">Paris SG</span>
+                  <span class="font-mono text-mono-md tabular-nums font-bold text-dark-on-surface" data-design-text-token="mono-md">3</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Olympique Lyonnais</span>
+                  <span class="font-mono text-mono-md tabular-nums text-dark-on-surface-variant" data-design-text-token="mono-md">1</span>
+                </div>
+              </article>
+
+              <article class="bg-dark-surface-container border border-border-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Sam. 14 déc.</span>
+                  <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Terminé</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Marseille</span>
+                  <span class="font-mono text-mono-md tabular-nums text-dark-on-surface-variant" data-design-text-token="mono-md">1</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">LOSC Lille</span>
+                  <span class="font-mono text-mono-md tabular-nums text-dark-on-surface-variant" data-design-text-token="mono-md">1</span>
+                </div>
+              </article>
+
+              <article class="bg-dark-surface-container border border-border-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Sam. 14 déc.</span>
+                  <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Terminé</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Stade de Reims</span>
+                  <span class="font-mono text-mono-md tabular-nums text-dark-on-surface-variant" data-design-text-token="mono-md">0</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">AS Monaco</span>
+                  <span class="font-mono text-mono-md tabular-nums text-dark-on-surface-variant" data-design-text-token="mono-md">0</span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

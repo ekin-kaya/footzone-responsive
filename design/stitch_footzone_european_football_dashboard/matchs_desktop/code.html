@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FootZone — Matchs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-green': '#00E676',
+        'border-subtle': '#2A3040',
+        'win': '#00E676',
+        'draw': '#8B90A4',
+        'loss': '#FF5449',
+        'dark-primary': '#75FF9E',
+        'dark-on-primary': '#003918',
+        'dark-primary-container': '#00E676',
+        'dark-on-primary-container': '#003918',
+        'dark-secondary': '#88D899',
+        'dark-on-secondary': '#003918',
+        'dark-secondary-container': '#02602D',
+        'dark-on-secondary-container': '#87D899',
+        'dark-tertiary': '#FFDEC4',
+        'dark-on-tertiary': '#4B2800',
+        'dark-tertiary-container': '#FFBA79',
+        'dark-on-tertiary-container': '#4B2800',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1322',
+        'dark-on-background': '#DDE2F8',
+        'dark-surface': '#0D1322',
+        'dark-surface-dim': '#0D1322',
+        'dark-surface-bright': '#33394A',
+        'dark-surface-container-lowest': '#080E1D',
+        'dark-surface-container-low': '#151B2B',
+        'dark-surface-container': '#191F2F',
+        'dark-surface-container-high': '#242A3A',
+        'dark-surface-container-highest': '#2F3445',
+        'dark-on-surface': '#DDE2F8',
+        'dark-surface-variant': '#3B4A3D',
+        'dark-on-surface-variant': '#BACBB9',
+        'dark-outline': '#859585',
+        'dark-outline-variant': '#3B4A3D',
+        'dark-inverse-surface': '#DDE2F8',
+        'dark-inverse-on-surface': '#2A3040',
+        'dark-inverse-primary': '#006D35',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-dark-surface text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Navigation (Desktop) -->
+    <aside class="hidden lg:flex w-64 shrink-0 bg-dark-surface-container-lowest border-r border-border-subtle flex-col justify-between p-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="#accueil" class="flex items-center gap-gutter-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#00E676"></rect>
+            <path d="M18 6L28 11V19C28 25.2 23.7 30.6 18 32C12.3 30.6 8 25.2 8 19V11L18 6Z" fill="#003918"></path>
+            <circle cx="18" cy="18.5" r="4.5" stroke="#00E676" stroke-width="2"></circle>
+            <path d="M18 14V23M13.5 18.5H22.5" stroke="#00E676" stroke-width="1.5"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-dark-on-surface tracking-tight" data-design-text-token="headline-md">FootZone</span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="flex flex-col gap-gutter-xs">
+          <a href="#accueil" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Accueil</span>
+          </a>
+          <a href="#championnats" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+            <span data-design-text-token="label-lg">Championnats</span>
+          </a>
+          <a href="#clubs" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-lg">Clubs</span>
+          </a>
+          <a href="#matchs" aria-current="page" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sports_soccer</span>
+            <span data-design-text-token="label-lg">Matchs</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-border-subtle flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Saison 2026-2027</span>
+        <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">5 championnats européens</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-xl">
+      <div class="max-w-6xl mx-auto flex flex-col gap-section">
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg text-dark-on-surface" data-design-text-token="display-lg">Résultats des matchs</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+            Scores et rencontres regroupés par championnat et par date.
+          </p>
+        </header>
+
+        <!-- Grouped by Date & League -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <!-- Ligue 1 Group -->
+          <section aria-labelledby="l1-group" class="bg-dark-surface-container border border-border-subtle rounded-lg overflow-hidden flex flex-col">
+            <header class="bg-dark-surface-container-low border-b border-border-subtle px-gutter-md py-gutter-sm flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <circle cx="14" cy="14" r="12" fill="#091C3E" stroke="#CEFB03" stroke-width="2"></circle>
+                  <text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="sans-serif">L1</text>
+                </svg>
+                <h2 id="l1-group" class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Ligue 1</h2>
+              </div>
+              <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Dim. 15 déc.</span>
+            </header>
+            <div class="divide-y divide-border-subtle">
+              <div class="px-gutter-md py-gutter-md grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm">
+                <div class="flex items-center justify-end gap-gutter-sm">
+                  <span class="font-body text-body-md font-semibold text-dark-on-surface text-right" data-design-text-token="body-md">Paris SG</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#004170" stroke="#DA291C" stroke-width="2"></circle></svg>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high font-mono text-mono-md tabular-nums text-dark-on-surface" data-design-text-token="mono-md">3 - 1</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#DA291C" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Lyon</span>
+                </div>
+              </div>
+              <div class="px-gutter-md py-gutter-md grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm">
+                <div class="flex items-center justify-end gap-gutter-sm">
+                  <span class="font-body text-body-md text-dark-on-surface-variant text-right" data-design-text-token="body-md">Montpellier</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E85E19" stroke="#002F6C" stroke-width="2"></circle></svg>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high font-mono text-mono-md tabular-nums text-dark-on-surface" data-design-text-token="mono-md">2 - 2</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#111111" stroke="#CC0000" stroke-width="2"></circle></svg>
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">OGC Nice</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Premier League Group -->
+          <section aria-labelledby="pl-group" class="bg-dark-surface-container border border-border-subtle rounded-lg overflow-hidden flex flex-col">
+            <header class="bg-dark-surface-container-low border-b border-border-subtle px-gutter-md py-gutter-sm flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <circle cx="14" cy="14" r="12" fill="#38003C" stroke="#00FF85" stroke-width="2"></circle>
+                  <text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">PL</text>
+                </svg>
+                <h2 id="pl-group" class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Premier League</h2>
+              </div>
+              <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Dim. 15 déc.</span>
+            </header>
+            <div class="divide-y divide-border-subtle">
+              <div class="px-gutter-md py-gutter-md grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm">
+                <div class="flex items-center justify-end gap-gutter-sm">
+                  <span class="font-body text-body-md text-dark-on-surface-variant text-right" data-design-text-token="body-md">Man. City</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#6CABDD"></circle></svg>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high font-mono text-mono-md tabular-nums text-dark-on-surface" data-design-text-token="mono-md">1 - 2</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#DA291C"></circle></svg>
+                  <span class="font-body text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">Man. United</span>
+                </div>
+              </div>
+              <div class="px-gutter-md py-gutter-md grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm">
+                <div class="flex items-center justify-end gap-gutter-sm">
+                  <span class="font-body text-body-md font-semibold text-dark-on-surface text-right" data-design-text-token="body-md">Chelsea</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#034694"></circle></svg>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high font-mono text-mono-md tabular-nums text-dark-on-surface" data-design-text-token="mono-md">2 - 1</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E30613" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Brentford</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- La Liga Group -->
+          <section aria-labelledby="ll-group" class="bg-dark-surface-container border border-border-subtle rounded-lg overflow-hidden flex flex-col">
+            <header class="bg-dark-surface-container-low border-b border-border-subtle px-gutter-md py-gutter-sm flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <circle cx="14" cy="14" r="12" fill="#FF4B44"></circle>
+                  <text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">LL</text>
+                </svg>
+                <h2 id="ll-group" class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">La Liga</h2>
+              </div>
+              <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Sam. 14 déc.</span>
+            </header>
+            <div class="divide-y divide-border-subtle">
+              <div class="px-gutter-md py-gutter-md grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm">
+                <div class="flex items-center justify-end gap-gutter-sm">
+                  <span class="font-body text-body-md text-dark-on-surface-variant text-right" data-design-text-token="body-md">Rayo Vallecano</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFFFF" stroke="#E51C23" stroke-width="2"></circle></svg>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high font-mono text-mono-md tabular-nums text-dark-on-surface" data-design-text-token="mono-md">3 - 3</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FEBE10" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Real Madrid</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Serie A Group -->
+          <section aria-labelledby="sa-group" class="bg-dark-surface-container border border-border-subtle rounded-lg overflow-hidden flex flex-col">
+            <header class="bg-dark-surface-container-low border-b border-border-subtle px-gutter-md py-gutter-sm flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <circle cx="14" cy="14" r="12" fill="#0055A4" stroke="#00E676" stroke-width="2"></circle>
+                  <text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">SA</text>
+                </svg>
+                <h2 id="sa-group" class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Serie A</h2>
+              </div>
+              <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Lun. 16 déc.</span>
+            </header>
+            <div class="divide-y divide-border-subtle">
+              <div class="px-gutter-md py-gutter-md grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm">
+                <div class="flex items-center justify-end gap-gutter-sm">
+                  <span class="font-body text-body-md text-dark-on-surface-variant text-right" data-design-text-token="body-md">Lazio</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#87D8F7"></circle></svg>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high font-mono text-mono-md tabular-nums text-dark-on-surface" data-design-text-token="mono-md">0 - 6</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#010E80" stroke="#0068A8" stroke-width="2"></circle></svg>
+                  <span class="font-body text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">Inter Milan</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
