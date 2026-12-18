@@ -17,7 +17,7 @@ export function MatchGroupCard({ competition, matches }: MatchGroup) {
   return (
     <section id={anchor} aria-labelledby={heading} className="panel self-start">
       <header className="flex items-center gap-2 rounded-t-2xl border-b border-line bg-panel-low px-4 py-3">
-        <LeagueBadge code={competition.code} size="small" />
+        <LeagueBadge code={competition.code} emblem={competition.emblem} size="small" />
         <h2 id={heading} className="font-display text-card-title font-semibold">{competition.name}</h2>
       </header>
       {groups.size ? Array.from(groups, ([date, day]) => (

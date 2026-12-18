@@ -1,12 +1,34 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { FootballLoading } from "@/components/football-loading";
 import { Icon } from "@/components/icon";
 import { LeagueCard } from "@/components/league-card";
 import { MatchCard } from "@/components/match-card";
 import { getLeagueOverviews, getRecentMatches } from "@/lib/football-data";
 
-export default async function HomePage() {
-  const [leagues, matches] = await Promise.all([getLeagueOverviews(), getRecentMatches()]);
+async function Championships() {
+  const leagues = await getLeagueOverviews();
+  if (leagues.length === 0) return <p className="panel p-4 text-sm text-muted">Aucun championnat disponible.</p>;
 
+  return (
+    <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+      {leagues.map((league) => <li key={league.competition.code} className="min-w-0"><LeagueCard {...league} /></li>)}
+    </ul>
+  );
+}
+
+async function RecentMatches() {
+  const matches = await getRecentMatches();
+  if (matches.length === 0) return <p className="panel p-4 text-sm text-muted">Aucun résultat disponible.</p>;
+
+  return (
+    <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
+      {matches.map((match) => <li key={match.id} className="min-w-0"><MatchCard match={match} /></li>)}
+    </ul>
+  );
+}
+
+export default function HomePage() {
   return (
     <div className="flex flex-col gap-6 lg:gap-8">
       <header className="panel flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
@@ -22,9 +44,7 @@ export default async function HomePage() {
 
       <section id="championnats" aria-labelledby="championnats-titre" className="flex flex-col gap-3 md:gap-4">
         <h2 id="championnats-titre" className="section-title">Championnats européens</h2>
-        <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
-          {leagues.map((league) => <li key={league.competition.code} className="min-w-0"><LeagueCard {...league} /></li>)}
-        </ul>
+        <Suspense fallback={<FootballLoading label="Chargement des championnats…" />}><Championships /></Suspense>
       </section>
 
       <section aria-labelledby="resultats-recents" className="flex flex-col gap-3 md:gap-4">
@@ -32,11 +52,7 @@ export default async function HomePage() {
           <h2 id="resultats-recents" className="section-title">Résultats récents</h2>
           <Link href="/matchs" className="text-link">Tous les matchs <Icon name="arrow_forward" /></Link>
         </div>
-        {matches.length > 0 ? (
-          <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
-            {matches.map((match) => <li key={match.id} className="min-w-0"><MatchCard match={match} /></li>)}
-          </ul>
-        ) : <p className="panel p-4 text-sm text-muted">Aucun résultat disponible.</p>}
+        <Suspense fallback={<FootballLoading label="Chargement des résultats…" />}><RecentMatches /></Suspense>
       </section>
     </div>
   );

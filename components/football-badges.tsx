@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { CompetitionCode, Team } from "@/lib/football-types";
+import { LogoImage } from "./logo-image";
 
 const leagueBadges = {
   FL1: { label: "L1", colors: "border-[#cefb03] bg-[#091c3e] text-white" },
@@ -15,14 +15,17 @@ const sizes = {
   large: "size-14 text-lg sm:size-16",
 };
 
-export function LeagueBadge({ code, size = "medium" }: { code: CompetitionCode; size?: keyof typeof sizes }) {
+export function LeagueBadge({ code, emblem, size = "medium" }: { code: CompetitionCode; emblem: string | null; size?: keyof typeof sizes }) {
   const { label, colors } = leagueBadges[code];
 
-  return (
+  const initials = (
     <span aria-hidden="true" className={`inline-grid shrink-0 place-items-center rounded-full border-2 font-mono font-bold ${colors} ${sizes[size]}`}>
       {label}
     </span>
   );
+
+  const pixels = { small: 24, medium: 32, large: 64 };
+  return emblem ? <LogoImage src={emblem} size={pixels[size]} className={sizes[size]} fallback={initials} /> : initials;
 }
 
 const teamColors = [
@@ -36,14 +39,11 @@ const teamColors = [
 
 export function TeamBadge({ team, size = "small" }: { team: Team; size?: "small" | "large" }) {
   const sizeClass = size === "large" ? "size-11 text-xs" : "size-6 text-[0.5625rem]";
-  if (team.crest) {
-    const dimensions = size === "large" ? 44 : 24;
-    return <Image src={team.crest} alt="" width={dimensions} height={dimensions} className={`${sizeClass} shrink-0 object-contain`} unoptimized />;
-  }
-
-  return (
+  const initials = (
     <span aria-hidden="true" className={`inline-grid shrink-0 place-items-center rounded-full border font-mono font-bold text-white ${sizeClass} ${teamColors[team.id % teamColors.length]}`}>
       {team.tla}
     </span>
   );
+
+  return team.crest ? <LogoImage src={team.crest} size={size === "large" ? 44 : 24} className={sizeClass} fallback={initials} /> : initials;
 }

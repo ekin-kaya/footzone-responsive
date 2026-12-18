@@ -23,16 +23,16 @@ export default async function ChampionshipPage({ params }: PageProps<"/championn
   if (!league) notFound();
 
   const { competition, standings, matches } = league;
-  const { startDate, endDate, currentMatchday } = competition.currentSeason;
-  const season = `${startDate.slice(0, 4)}–${endDate.slice(0, 4)}`;
+  const { currentSeason } = competition;
+  const season = currentSeason && `${currentSeason.startDate.slice(0, 4)}–${currentSeason.endDate.slice(0, 4)}`;
 
   return (
     <div className="flex flex-col gap-6 lg:gap-8">
       <header className="panel flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
         <div className="flex min-w-0 items-center gap-4">
-          <LeagueBadge code={competition.code} size="large" />
+          <LeagueBadge code={competition.code} emblem={competition.emblem} size="large" />
           <div className="min-w-0">
-            <p className="mb-1 text-xs font-semibold text-primary">{competition.area.name} · Saison {season}</p>
+            <p className="mb-1 text-xs font-semibold text-primary">{competition.area.name}{season && ` · Saison ${season}`}</p>
             <h1 className="page-title">{competition.name}</h1>
           </div>
         </div>
@@ -46,7 +46,7 @@ export default async function ChampionshipPage({ params }: PageProps<"/championn
         <section aria-labelledby="classement-titre" className="flex min-w-0 flex-col gap-3 lg:col-span-8">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h2 id="classement-titre" className="section-title">Classement général</h2>
-            <p className="text-xs text-muted">Journée {currentMatchday}</p>
+            {currentSeason?.currentMatchday != null && <p className="text-xs text-muted">Journée {currentSeason.currentMatchday}</p>}
           </div>
           <StandingsTable standings={standings} league={competition.name} />
         </section>

@@ -11,7 +11,7 @@ export function MatchCard({ match }: { match: Match }) {
   return (
     <article className="panel flex h-full flex-col gap-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs font-semibold">
-        <p className="text-primary">{competition.name} · Journée {matchday}</p>
+        <p className="text-primary">{competition.name}{matchday !== null && ` · Journée ${matchday}`}</p>
         <p className="text-muted">Terminé</p>
       </div>
       <div className="flex flex-col gap-2 md:hidden">

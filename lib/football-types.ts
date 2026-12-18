@@ -6,7 +6,8 @@ export interface Competition {
   code: CompetitionCode;
   name: string;
   area: { name: string };
-  currentSeason: { startDate: string; endDate: string; currentMatchday: number };
+  emblem: string | null;
+  currentSeason: { startDate: string; endDate: string; currentMatchday: number | null } | null;
 }
 
 export interface Team {
@@ -33,7 +34,7 @@ export interface Match {
   competition: Pick<Competition, "code" | "name">;
   utcDate: string;
   status: "FINISHED";
-  matchday: number;
+  matchday: number | null;
   homeTeam: Team;
   awayTeam: Team;
   score: { fullTime: { home: number | null; away: number | null } };
@@ -57,6 +58,6 @@ export interface Club {
 }
 
 export interface MatchGroup {
-  competition: Pick<Competition, "code" | "name">;
+  competition: Pick<Competition, "code" | "name" | "emblem">;
   matches: readonly Match[];
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Afacad_Flux, Radio_Canada_Big, Red_Hat_Mono } from "next/font/google";
+import { DataSource } from "@/components/data-source";
 import { BrandLink, DesktopSidebar, MobileNavigation } from "@/components/navigation";
 import "./globals.css";
 
@@ -42,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             {children}
             <footer className="mt-8 border-t border-line pt-4 text-xs text-muted lg:hidden">
-              Données simulées
+              <DataSource />
             </footer>
           </main>
         </div>

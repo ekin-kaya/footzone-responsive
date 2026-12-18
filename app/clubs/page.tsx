@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { ClubDirectory } from "@/components/club-directory";
-import { getClubs, getLeagueOverviews } from "@/lib/football-data";
+import { getClubDirectory } from "@/lib/football-data";
 
 export const metadata: Metadata = { title: "Clubs européens" };
 
 export default async function ClubsPage() {
-  const [clubs, leagues] = await Promise.all([getClubs(), getLeagueOverviews()]);
-  const competitions = leagues.map(({ competition: { code, name } }) => ({ code, name }));
+  const { clubs, competitions } = await getClubDirectory();
 
   return (
     <div className="flex flex-col gap-5 lg:gap-6">

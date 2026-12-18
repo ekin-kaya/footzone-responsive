@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DataSource } from "./data-source";
 import { NavigationLinks } from "./navigation-links";
 
 export function BrandLink() {
@@ -19,8 +20,7 @@ export function DesktopSidebar() {
         <NavigationLinks />
       </div>
       <footer className="flex flex-col gap-1 border-t border-line pt-4 text-xs">
-        <p className="font-semibold text-primary">Saison 2026–2027</p>
-        <p className="text-muted">Données simulées</p>
+        <DataSource />
       </footer>
     </aside>
   );

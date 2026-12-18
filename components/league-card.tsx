@@ -12,14 +12,14 @@ export function LeagueCard({ competition, teamCount, leader }: LeagueOverview) {
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-3 md:gap-4">
           <div className="grid size-10 shrink-0 place-items-center rounded-[10px] md:size-11 md:bg-raised">
-            <LeagueBadge code={competition.code} />
+            <LeagueBadge code={competition.code} emblem={competition.emblem} />
           </div>
           <div className="min-w-0">
             <h3 className="font-display text-card-title font-semibold wrap-anywhere">{competition.name}</h3>
             <p className="text-xs wrap-anywhere text-muted">
               {competition.area.name}
               {leader && <span className="md:hidden"> · Leader {leader.team.shortName}</span>}
-              <span className="hidden md:inline"> · {teamCount} clubs</span>
+              {teamCount > 0 && <span className="hidden md:inline"> · {teamCount} clubs</span>}
             </p>
           </div>
         </div>

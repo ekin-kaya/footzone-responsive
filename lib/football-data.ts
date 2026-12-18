@@ -1,40 +1,127 @@
-import { fixtureLeagues } from "./football-fixtures";
-import type { Club, CompetitionCode, LeagueDetails, LeagueOverview, Match, MatchGroup } from "./football-types";
+import "server-only";
 
-function newestFirst(matches: readonly Match[]): Match[] {
-  return [...matches].sort((a, b) => b.utcDate.localeCompare(a.utcDate));
+import { cacheLife } from "next/cache";
+import { connection } from "next/server";
+import { logoUrl, requestList, toTeam } from "./football-api";
+import { competitionCodes } from "./football-types";
+import type { Club, Competition, CompetitionCode, LeagueDetails, LeagueOverview, Match, MatchGroup, StandingRow, Team } from "./football-types";
+
+const countries: Record<string, string> = {
+  England: "Angleterre",
+  Spain: "Espagne",
+  Germany: "Allemagne",
+  Italy: "Italie",
+};
+
+async function readCompetitions(): Promise<Competition[]> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 3_600, expire: 86_400 });
+
+  const catalogue = await requestList("/competitions", "competitions");
+  return competitionCodes.flatMap((code) => {
+    const league = catalogue.find((competition) => competition.code === code);
+    if (!league) return [];
+
+    return [{
+      id: league.id,
+      code,
+      name: code === "PD" ? "La Liga" : league.name,
+      area: { name: countries[league.area.name] ?? league.area.name },
+      emblem: logoUrl(league.emblem),
+      currentSeason: league.currentSeason && {
+        startDate: league.currentSeason.startDate,
+        endDate: league.currentSeason.endDate,
+        currentMatchday: league.currentSeason.currentMatchday,
+      },
+    }];
+  });
 }
 
-// Point d’entrée des pages. La future source réseau conservera ces contrats.
+async function readStandings(code: CompetitionCode): Promise<StandingRow[]> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 900, expire: 21_600 });
+
+  const standings = await requestList(`/competitions/${code}/standings`, "standings");
+  const total = standings.find(({ type }) => type === "TOTAL");
+
+  return (total?.table ?? []).flatMap(({ team, position, playedGames, won, draw, lost, goalDifference, points }) => {
+    const club = toTeam(team);
+    return club ? [{ team: club, position, playedGames, won, draw, lost, goalDifference, points }] : [];
+  });
+}
+
+async function readTeams(code: CompetitionCode): Promise<Team[]> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 86_400, expire: 259_200 });
+
+  const teams = await requestList(`/competitions/${code}/teams`, "teams");
+  return teams.flatMap((team) => {
+    const club = toTeam(team);
+    return club ? [club] : [];
+  });
+}
+
+async function readMatches(code: CompetitionCode): Promise<Omit<Match, "competition">[]> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 600, expire: 7_200 });
+
+  const matches = await requestList(`/competitions/${code}/matches?status=FINISHED`, "matches");
+  return matches.flatMap<Omit<Match, "competition">>(({ id, utcDate, status, matchday, homeTeam, awayTeam, score }) => {
+    if (status !== "FINISHED") return [];
+    const home = toTeam(homeTeam);
+    const away = toTeam(awayTeam);
+    if (!home || !away) return [];
+
+    return [{ id, utcDate, status, matchday, homeTeam: home, awayTeam: away, score: { fullTime: score.fullTime } }];
+  }).sort((a, b) => b.utcDate.localeCompare(a.utcDate)).slice(0, 12);
+}
+
+function competitionRef({ code, name, emblem }: Competition) {
+  return { code, name, emblem };
+}
+
+// Commencer à la requête pour éviter d'utiliser la clé et le quota pendant le build.
 export async function getLeagueOverviews(): Promise<LeagueOverview[]> {
-  return fixtureLeagues.map(({ competition, teamCount, standings }) => ({
-    competition, teamCount, leader: standings[0],
+  await connection();
+  const competitions = await readCompetitions();
+  return Promise.all(competitions.map(async (competition) => {
+    const standings = await readStandings(competition.code);
+    return { competition, teamCount: standings.length, leader: standings[0] };
   }));
 }
 
 export async function getLeagueDetails(code: CompetitionCode): Promise<LeagueDetails | undefined> {
-  const league = fixtureLeagues.find(({ competition }) => competition.code === code);
-  if (!league) return undefined;
+  await connection();
+  const competitions = await readCompetitions();
+  const competition = competitions.find((league) => league.code === code);
+  if (!competition) return undefined;
 
-  return { ...league, matches: newestFirst(league.matches) };
+  const [standings, matches] = await Promise.all([readStandings(code), readMatches(code)]);
+  return { competition, standings, matches: matches.slice(0, 5).map((match) => ({ ...match, competition: competitionRef(competition) })) };
 }
 
-export async function getClubs(): Promise<Club[]> {
-  return fixtureLeagues
-    .flatMap(({ competition, standings }) => standings.map(({ team, position }) => ({
-      team, position, competition: { code: competition.code, name: competition.name },
-    })))
-    .sort((a, b) => a.position - b.position)
-    .map(({ team, competition }) => ({ team, competition }));
+export async function getClubDirectory(): Promise<{ clubs: Club[]; competitions: Club["competition"][] }> {
+  await connection();
+  const catalogue = await readCompetitions();
+  const competitions = catalogue.map(({ code, name }) => ({ code, name }));
+  const lists = await Promise.all(competitions.map(async (competition) =>
+    (await readTeams(competition.code)).map((team) => ({ team, competition })),
+  ));
+
+  return { competitions, clubs: lists.flat().sort((a, b) => a.team.name.localeCompare(b.team.name, "fr")) };
 }
 
 export async function getRecentMatches(): Promise<Match[]> {
-  return newestFirst(fixtureLeagues.flatMap(({ matches }) => matches)).slice(0, 5);
+  const groups = await getMatchGroups();
+  return groups.flatMap(({ matches }) => matches).sort((a, b) => b.utcDate.localeCompare(a.utcDate)).slice(0, 5);
 }
 
 export async function getMatchGroups(): Promise<MatchGroup[]> {
-  return fixtureLeagues.map(({ competition, matches }) => ({
-    competition,
-    matches: newestFirst(matches),
+  await connection();
+  const competitions = await readCompetitions();
+  return Promise.all(competitions.map(async (league) => {
+    const competition = competitionRef(league);
+    const matches = (await readMatches(competition.code)).map((match) => ({ ...match, competition }));
+    return { competition, matches };
   }));
 }
