@@ -128,8 +128,8 @@ Ne déploie pas encore sur Vercel. Attends ma validation finale.
 | Élément | Décision | Justification |
 | --- | --- | --- |
 | Contrats entre les pages et `lib/` | Conservé | Les composants continuent à recevoir des objets `Team`, `Match` et `StandingRow`. Le service normalise les valeurs nulles et ajoute les emblèmes des ligues. |
-| Catalogue public et appels authentifiés | Séparés | Le catalogue fournit les cinq ligues et leurs logos sans utiliser le quota de la clé. Les classements et les résultats mis en cache servent à plusieurs écrans. |
-| Données simulées de l’étape précédente | Retirées | Une absence de données affiche un état vide. Une panne affiche un message et une commande de relance. |
+| Catalogue public et appels authentifiés | Corrigé | Le catalogue fournit les cinq ligues et leurs logos sans utiliser le quota de la clé. Les classements et les résultats mis en cache servent à plusieurs écrans. |
+| Données simulées de l’étape précédente | Rejeté | Une absence de données affiche un état vide. Une panne affiche un message et une commande de relance. |
 | Monogrammes des équipes et ligues | Conservés comme repli | Ils restent lisibles si une URL de logo est absente ou si l’image ne se charge pas. Un fond clair dans le badge améliore la lisibilité des emblèmes foncés. |
 | Prérendu et quota | Ajustés | `connection()` reporte les appels au moment d’une visite. `use cache` et `cacheLife` réutilisent les réponses par ressource. Le délai local protège le quota lors d’un cache froid. |
 
@@ -143,6 +143,59 @@ Ne déploie pas encore sur Vercel. Attends ma validation finale.
 | Clavier, navigation et zoom | Chrome, vrai zoom de page à 200 % dans un profil de test séparé | Huit routes sans débordement à 631 px CSS. Recherche par nom sans accent, filtres, Tab, Entrée, Échap, lien d’évitement et navigation vérifiés. |
 | Chargement, erreur et absence de données | Serveur de test isolé, délai de 850 ms et réponse `503` injectés avant de rétablir un catalogue vide | Le chargement puis l’erreur apparaissent. « Réessayer » fait une nouvelle requête. L’accueil, les clubs et les matchs affichent leurs états vides. |
 | Protection de la clé | Règles Git, contenu des sources et ressources compilées, HTML de `/clubs` et requêtes du navigateur | `.env.local` est ignoré. La clé est absente du contenu inspecté et le navigateur n’appelle pas l’API Football-Data.org. |
+
+## Finalisation du cache et audits locaux
+
+### 1. Spécification préalable
+
+Le rendu validé, le cadrage du projet et le relevé de 58 secondes dans l’annuaire existaient avant la demande. Les contraintes documentées étaient le quota de dix appels authentifiés par minute et la vérification sur la version compilée. Une éventuelle spécification distincte rédigée avant ce prompt reste à joindre à cette entrée.
+
+### 2. Prompt réellement utilisé
+
+```text
+Je valide le rendu visuel et l'intégration de l'API réelle de FootZone.
+
+
+
+Passe maintenant à la phase de finalisation du projet.
+
+- Optimise la gestion du cache et des quotas API pour éviter les 58 secondes d'attente dans l'annuaire.
+- Vérifie la compatibilité de cette stratégie avec Vercel.
+- Effectue un audit Lighthouse mobile sur la version compilée.
+- Effectue un audit EcoIndex si possible.
+- Finalise le README.md avec les instructions d'installation, l'architecture, les endpoints utilisés, la justification de Tailwind CSS et des breakpoints.
+- Vérifie que AI_LOG.md respecte les consignes du professeur.
+- Vérifie la sécurité de la clé API et les exclusions Git.
+- Exécute npm run build et npm run lint.
+- Effectue les commits nécessaires.
+
+Ne modifie pas le design actuel. N'invente aucun résultat de test. Indique-moi les tâches que je dois effectuer manuellement.
+
+
+
+Ne publie pas encore sur GitHub et ne déploie pas encore sur Vercel.
+```
+
+### 3. Analyse technique du résultat
+
+| Élément | Décision | Justification |
+| --- | --- | --- |
+| File d’attente de l’endpoint des équipes | Corrigé | Quand le quota est atteint, l’annuaire réutilise le classement `TOTAL` déjà chargé par l’accueil. Les deux ressources renvoient les identifiants, les noms et les écussons des équipes. |
+| Regroupement des équipes et des matchs via des endpoints globaux | Rejeté | Dans les essais, `/teams` a ignoré le filtre par compétition et `/matches` a refusé la période de plus de dix jours. Les regroupements testés ne couvraient pas le besoin existant. |
+| Mise en cache par ressource | Conservé | Les appels aux quatre ressources restent traçables. Les pages qui réutilisent une donnée se partagent la même entrée de cache. |
+| Cache distant natif de Next.js | Corrigé | Vercel documente un stockage partagé entre les instances d’une même région pour `use cache: remote`. La compatibilité a été vérifiée sur la documentation et le build local. Le comportement du quota global sur Vercel reste à contrôler après mise en ligne. |
+
+### 4. Vérifications réellement effectuées
+
+| Test ou commande | Conditions du test | Résultat observé |
+| --- | --- | --- |
+| Départ à froid et quota | `npm start`, accueil puis clic vers `/clubs` dans Chrome. Trace des appels Football-Data.org. | L’accueil a fait 11 appels dont dix authentifiés. L’annuaire a affiché les 96 clubs en 415 ms après le clic, avec zéro appel supplémentaire. La recherche et le filtre La Liga fonctionnent aussi sur les données de repli. |
+| Retour à la source principale | Nouvelle visite de `/clubs` après libération du quota, sur le même serveur compilé | Les cinq requêtes `/teams` ont répondu `200` une fois chacune. La trace cumule 16 chemins distincts et ne dépasse pas dix appels authentifiés sur une minute glissante. |
+| Compilation et lint | `npm run build`, trace des appels sortants, et `npm run lint` | Les deux commandes terminent avec le code `0`. Aucun appel à Football-Data.org pendant le build. |
+| Lighthouse mobile | Lighthouse 13.9.0, serveur compilé local, quatre routes | Performances de 100, 100, 96 et 94 pour accueil, Ligue 1, clubs et matchs. Les trois autres catégories auditées obtiennent 100 pour chaque route. |
+| EcoIndex | Plugin Lighthouse EcoIndex 7.4.2, desktop 1920 × 1080, session de navigateur distincte par route | Accueil 78/B, Ligue 1 73/B, clubs 43/D et matchs 36/E. |
+| Captures responsive | Chrome sur l’accueil à 390 × 1050, 768 × 1024 et 1280 × 900 | Aucun débordement horizontal et toutes les images visibles ont été chargées au moment des captures. Les trois captures sont liées dans le README. |
+| Clé API | Règles d’exclusion, historique de `.env.local`, fichiers suivis, ressources compilées et HTML de `/clubs` | `.env.local` est ignoré et absent de l’historique Git. La valeur de la clé est absente des contenus analysés. |
 
 ## Modèle d’entrée à dupliquer
 
