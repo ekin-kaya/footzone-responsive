@@ -14,7 +14,7 @@ const countries: Record<string, string> = {
 };
 
 async function readCompetitions(): Promise<Competition[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife({ stale: 300, revalidate: 3_600, expire: 86_400 });
 
   const catalogue = await requestList("/competitions", "competitions");
@@ -38,7 +38,7 @@ async function readCompetitions(): Promise<Competition[]> {
 }
 
 async function readStandings(code: CompetitionCode): Promise<StandingRow[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife({ stale: 300, revalidate: 900, expire: 21_600 });
 
   const standings = await requestList(`/competitions/${code}/standings`, "standings");
@@ -51,7 +51,7 @@ async function readStandings(code: CompetitionCode): Promise<StandingRow[]> {
 }
 
 async function readTeams(code: CompetitionCode): Promise<Team[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife({ stale: 300, revalidate: 86_400, expire: 259_200 });
 
   const teams = await requestList(`/competitions/${code}/teams`, "teams");
@@ -62,7 +62,7 @@ async function readTeams(code: CompetitionCode): Promise<Team[]> {
 }
 
 async function readMatches(code: CompetitionCode): Promise<Omit<Match, "competition">[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife({ stale: 300, revalidate: 600, expire: 7_200 });
 
   const matches = await requestList(`/competitions/${code}/matches?status=FINISHED`, "matches");
@@ -104,11 +104,23 @@ export async function getClubDirectory(): Promise<{ clubs: Club[]; competitions:
   await connection();
   const catalogue = await readCompetitions();
   const competitions = catalogue.map(({ code, name }) => ({ code, name }));
-  const lists = await Promise.all(competitions.map(async (competition) =>
-    (await readTeams(competition.code)).map((team) => ({ team, competition })),
-  ));
+  const lists = await Promise.all(competitions.map(async (competition) => {
+    const teams = await directoryTeams(competition.code);
+    return teams.map((team) => ({ team, competition }));
+  }));
 
   return { competitions, clubs: lists.flat().sort((a, b) => a.team.name.localeCompare(b.team.name, "fr")) };
+}
+
+async function directoryTeams(code: CompetitionCode): Promise<Team[]> {
+  try {
+    return await readTeams(code);
+  } catch (error) {
+    // Le classement TOTAL fournit les mêmes champs que l'annuaire utilise.
+    const standings = await readStandings(code);
+    if (standings.length === 0) throw error;
+    return standings.map(({ team }) => team);
+  }
 }
 
 export async function getRecentMatches(): Promise<Match[]> {

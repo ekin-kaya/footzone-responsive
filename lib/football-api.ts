@@ -28,7 +28,7 @@ const maxCallsPerMinute = 10;
 const starts: number[] = [];
 let pauseUntil = 0;
 
-async function reserveRequest() {
+async function reserveRequest(waitForSlot: boolean) {
   const deadline = Date.now() + minute + 2_000;
 
   for (;;) {
@@ -41,7 +41,7 @@ async function reserveRequest() {
       return;
     }
 
-    if (nextSlot > deadline) throw new Error("Quota Football-Data.org temporairement atteint.");
+    if (!waitForSlot || nextSlot > deadline) throw new Error("Quota Football-Data.org temporairement atteint.");
     await new Promise<void>((resolve) => setTimeout(resolve, nextSlot - now));
   }
 }
@@ -60,7 +60,7 @@ export async function requestList<K extends keyof ApiLists>(path: string, field:
     const key = process.env.FOOTBALL_API_KEY?.trim();
     if (!key) throw new Error("FOOTBALL_API_KEY doit être configurée côté serveur.");
 
-    await reserveRequest();
+    await reserveRequest(field !== "teams");
     headers["X-Auth-Token"] = key;
   }
 
