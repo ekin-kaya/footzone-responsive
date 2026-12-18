@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { LeagueCard } from "@/components/league-card";
-import { MatchList } from "@/components/match-list";
+import { MatchCard } from "@/components/match-card";
 import { getLeagueOverviews, getRecentMatches } from "@/lib/football-data";
 
 export default async function HomePage() {
@@ -32,7 +32,11 @@ export default async function HomePage() {
           <h2 id="resultats-recents" className="section-title">Résultats récents</h2>
           <Link href="/matchs" className="text-link">Tous les matchs <Icon name="arrow_forward" /></Link>
         </div>
-        <div className="panel"><MatchList matches={matches} showLeague showDate /></div>
+        {matches.length > 0 ? (
+          <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
+            {matches.map((match) => <li key={match.id} className="min-w-0"><MatchCard match={match} /></li>)}
+          </ul>
+        ) : <p className="panel p-4 text-sm text-muted">Aucun résultat disponible.</p>}
       </section>
     </div>
   );

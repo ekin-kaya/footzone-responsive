@@ -33,6 +33,7 @@ export interface Match {
   competition: Pick<Competition, "code" | "name">;
   utcDate: string;
   status: "FINISHED";
+  matchday: number;
   homeTeam: Team;
   awayTeam: Team;
   score: { fullTime: { home: number | null; away: number | null } };

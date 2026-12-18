@@ -49,6 +49,7 @@ function makeLeague(
       competition: { code: competition.code, name: competition.name },
       utcDate,
       status: "FINISHED",
+      matchday: competition.currentSeason.currentMatchday,
       homeTeam,
       awayTeam,
       score: { fullTime: { home: goals[0], away: goals[1] } },

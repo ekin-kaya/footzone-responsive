@@ -20,12 +20,12 @@ export async function getLeagueDetails(code: CompetitionCode): Promise<LeagueDet
 }
 
 export async function getClubs(): Promise<Club[]> {
-  return fixtureLeagues.flatMap(({ competition, standings }) =>
-    standings.map(({ team }) => ({
-      team,
-      competition: { code: competition.code, name: competition.name },
-    })),
-  );
+  return fixtureLeagues
+    .flatMap(({ competition, standings }) => standings.map(({ team, position }) => ({
+      team, position, competition: { code: competition.code, name: competition.name },
+    })))
+    .sort((a, b) => a.position - b.position)
+    .map(({ team, competition }) => ({ team, competition }));
 }
 
 export async function getRecentMatches(): Promise<Match[]> {

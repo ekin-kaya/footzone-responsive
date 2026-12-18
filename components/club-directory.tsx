@@ -28,7 +28,7 @@ export function ClubDirectory({ clubs, competitions }: ClubDirectoryProps) {
   return (
     <section aria-label="Annuaire des clubs" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3 md:gap-4">
-        <form role="search" onSubmit={(event) => event.preventDefault()} className="relative w-full min-w-0 max-w-sm">
+        <form role="search" onSubmit={(event) => event.preventDefault()} className="relative w-full min-w-0 max-w-sm lg:min-w-52 lg:flex-1">
           <label htmlFor="recherche-club" className="sr-only">Rechercher un club</label>
           <input
             id="recherche-club"
