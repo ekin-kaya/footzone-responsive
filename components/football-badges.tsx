@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CompetitionCode, Team } from "@/lib/football-types";
 
 const leagueBadges = {
@@ -33,9 +34,12 @@ const teamColors = [
   "border-[#b49bdc] bg-[#48336b]",
 ];
 
-// Monogrammes des données de démonstration, sans réutiliser les écussons des clubs.
 export function TeamBadge({ team, size = "small" }: { team: Team; size?: "small" | "large" }) {
   const sizeClass = size === "large" ? "size-11 text-xs" : "size-6 text-[0.5625rem]";
+  if (team.crest) {
+    const dimensions = size === "large" ? 44 : 24;
+    return <Image src={team.crest} alt="" width={dimensions} height={dimensions} className={`${sizeClass} shrink-0 object-contain`} unoptimized />;
+  }
 
   return (
     <span aria-hidden="true" className={`inline-grid shrink-0 place-items-center rounded-full border font-mono font-bold text-white ${sizeClass} ${teamColors[team.id % teamColors.length]}`}>
