@@ -1,12 +1,12 @@
-# Journal d’utilisation de l’IA
+# Journal d’utilisation de l’IA — FootZone
 
-Ce journal documente les usages significatifs de l’IA pendant le développement de FootZone. Le modèle ci-dessous est à dupliquer pour consigner au moins trois usages réels. La spécification est rédigée avant d’envoyer le prompt. L’analyse et les vérifications sont complétées ensuite à partir des résultats observés.
+J’ai défini les parcours de FootZone, fourni les huit maquettes Stitch et organisé le projet en plusieurs étapes. J’ai fixé les contraintes de navigation, de données et de sécurité, puis choisi les points à vérifier avant de passer à l’étape suivante. L’assistant IA m’a aidé à implémenter ces choix et a exécuté les tests techniques détaillés dans ce journal.
 
-## Intégration de l’interface Stitch avec des données simulées
+## Entrée 1 — Interface Stitch avec des données simulées
 
 ### 1. Spécification préalable
 
-Les références disponibles avant cette demande étaient la [fiche de cadrage](README.md#fiche-de-cadrage), le [système de design](design/stitch_footzone_european_football_dashboard/footzone_design_system.md) et les huit exports Stitch. Le journal reste à compléter si une spécification distincte a été rédigée avant ce prompt.
+La [fiche de cadrage](README.md#fiche-de-cadrage) décrivait déjà les principaux parcours. Le visiteur devait pouvoir consulter les cinq championnats, voir les classements et les résultats, puis rechercher des clubs. Les huit maquettes Stitch et le [système de design](design/stitch_footzone_european_football_dashboard/footzone_design_system.md) servaient de référence. J’avais prévu de construire l’interface avec des données simulées avant de brancher l’API réelle.
 
 ### 2. Prompt réellement utilisé
 
@@ -73,6 +73,8 @@ Ne branche pas encore l'API réelle. Attends ma validation du rendu visuel.
 
 ### 3. Analyse technique du résultat
 
+J’ai défini les parcours de FootZone, fourni les maquettes et demandé une navigation en bas sur mobile et sur le côté sur ordinateur. Pour l’annuaire, j’ai demandé une recherche et des filtres par championnat. J’ai choisi de valider la navigation et la mise en page avec des données simulées avant de connecter l’API. L’IA a converti les maquettes en composants React et adapté le classement aux petits écrans.
+
 | Élément | Décision | Justification |
 | --- | --- | --- |
 | Palette, familles de polices et navigation des maquettes | Conservé | Les captures reproduisent le fond bleu nuit, les accents verts et le passage de la barre inférieure à la navigation latérale. |
@@ -92,11 +94,11 @@ Ne branche pas encore l'API réelle. Attends ma validation du rendu visuel.
 | Championnat inconnu | `/championnats/INCONNU` sur la version compilée | L’écran « Page introuvable » et la balise `noindex` apparaissent. La réponse diffusée utilise le statut HTTP `200`. |
 | Protection de `.env.local` | Règles Git, fichiers suivis et ressources publiques compilées | Le fichier est ignoré et la valeur de la clé est absente des fichiers examinés. |
 
-## Branchement à Football-Data.org
+## Entrée 2 — Branchement à Football-Data.org
 
 ### 1. Spécification préalable
 
-Le [cadrage](README.md#fiche-de-cadrage), les quatre endpoints déjà testés et le rendu Stitch validé existaient avant la demande. Une spécification séparée peut être ajoutée à cette entrée si elle a été rédigée avant le prompt.
+J’avais fixé les quatre ressources à exploiter dans la [fiche de cadrage](README.md#fiche-de-cadrage) et demandé une couche de service dans `lib/`, des réponses typées et une clé utilisée côté serveur. Les quatre endpoints avaient été testés et le rendu visuel validé. La demande précédente fixait aussi le principe de changer la source de données en réutilisant les composants de l’interface.
 
 ### 2. Prompt réellement utilisé
 
@@ -125,6 +127,8 @@ Ne déploie pas encore sur Vercel. Attends ma validation finale.
 
 ### 3. Analyse technique du résultat
 
+J’ai défini les données que le passage à l’API devait apporter, notamment les vrais écussons. J’ai demandé de préserver la recherche, les filtres et la navigation, de protéger la clé côté serveur et de traiter les erreurs et les réponses vides. L’IA a adapté les types, connecté les endpoints et testé les réponses réelles.
+
 | Élément | Décision | Justification |
 | --- | --- | --- |
 | Contrats entre les pages et `lib/` | Conservé | Les composants continuent à recevoir des objets `Team`, `Match` et `StandingRow`. Le service normalise les valeurs nulles et ajoute les emblèmes des ligues. |
@@ -144,11 +148,11 @@ Ne déploie pas encore sur Vercel. Attends ma validation finale.
 | Chargement, erreur et absence de données | Serveur de test isolé, délai de 850 ms et réponse `503` injectés avant de rétablir un catalogue vide | Le chargement puis l’erreur apparaissent. « Réessayer » fait une nouvelle requête. L’accueil, les clubs et les matchs affichent leurs états vides. |
 | Protection de la clé | Règles Git, contenu des sources et ressources compilées, HTML de `/clubs` et requêtes du navigateur | `.env.local` est ignoré. La clé est absente du contenu inspecté et le navigateur n’appelle pas l’API Football-Data.org. |
 
-## Finalisation du cache et audits locaux
+## Entrée 3 — Performance de l’annuaire et audits locaux
 
 ### 1. Spécification préalable
 
-Le rendu validé, le cadrage du projet et le relevé de 58 secondes dans l’annuaire existaient avant la demande. Les contraintes documentées étaient le quota de dix appels authentifiés par minute et la vérification sur la version compilée. Une éventuelle spécification distincte rédigée avant ce prompt reste à joindre à cette entrée.
+La [fiche de cadrage](README.md#fiche-de-cadrage) prévoyait une mise en cache adaptée au quota de l’API et des audits de la version compilée. Le test du sprint précédent avait mesuré une attente de 58 secondes dans l’annuaire à froid. Le rendu et les interactions étaient déjà validés.
 
 ### 2. Prompt réellement utilisé
 
@@ -178,6 +182,8 @@ Ne publie pas encore sur GitHub et ne déploie pas encore sur Vercel.
 
 ### 3. Analyse technique du résultat
 
+Le premier test avait relevé 58 secondes d’attente. J’ai choisi de faire de l’annuaire la priorité de la finalisation et demandé des mesures sur la version compilée. L’IA a ajusté le cache et mesuré 415 ms sur le parcours testé, de l’accueil vers l’annuaire. Cette mesure permet de comparer les deux versions sur ce parcours.
+
 | Élément | Décision | Justification |
 | --- | --- | --- |
 | File d’attente de l’endpoint des équipes | Corrigé | Quand le quota est atteint, l’annuaire réutilise le classement `TOTAL` déjà chargé par l’accueil. Les deux ressources renvoient les identifiants, les noms et les écussons des équipes. |
@@ -196,28 +202,3 @@ Ne publie pas encore sur GitHub et ne déploie pas encore sur Vercel.
 | EcoIndex | Plugin Lighthouse EcoIndex 7.4.2, desktop 1920 × 1080, session de navigateur distincte par route | Accueil 78/B, Ligue 1 73/B, clubs 43/D et matchs 36/E. |
 | Captures responsive | Chrome sur l’accueil à 390 × 1050, 768 × 1024 et 1280 × 900 | Aucun débordement horizontal et toutes les images visibles ont été chargées au moment des captures. Les trois captures sont liées dans le README. |
 | Clé API | Règles d’exclusion, historique de `.env.local`, fichiers suivis, ressources compilées et HTML de `/clubs` | `.env.local` est ignoré et absent de l’historique Git. La valeur de la clé est absente des contenus analysés. |
-
-## Modèle d’entrée à dupliquer
-
-### 1. Spécification rédigée avant le prompt
-
-- Fonctionnalité et objectif
-- Comportement attendu sur mobile, tablette et ordinateur, si pertinent
-- Contraintes de typage, d’accessibilité et de performance
-- Critères d’acceptation
-
-### 2. Prompt réellement utilisé
-
-> Coller ici le texte exact du prompt envoyé.
-
-### 3. Analyse du résultat
-
-| Élément proposé | Décision (conservé, corrigé ou rejeté) | Justification |
-| --- | --- | --- |
-| | | |
-
-### 4. Vérifications réellement effectuées
-
-| Test ou commande | Conditions du test | Résultat observé |
-| --- | --- | --- |
-| | | |
